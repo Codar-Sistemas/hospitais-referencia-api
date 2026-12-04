@@ -51,8 +51,6 @@ O Ministério da Saúde publica em `gov.br/saude` listas de hospitais habilitado
 | **Oncologia** (CACON/UNACON)           | ✅ Em produção | 3 XLSX nacionais em `gov.br/saude/.../cgcan`                |
 | Transplantes, Farmácia Popular, CER, … | 🗺️ Roadmap     | gov.br + sites estaduais                                    |
 
-> ⚠️ **Fonte de peçonhentos em reestruturação (jul/2026):** o Ministério da Saúde despublicou as 27 páginas estaduais de "Hospitais de Referência" (passaram a redirecionar para a tela de login do Plone). A API continua servindo o **último snapshot sincronizado** — o sync classifica a remoção como `source_unpublished` (não como falha) e a sondagem diária volta a sincronizar sozinha quando o MS republicar. No lugar, a seção oficial passou a apontar para a página **CIATOX**, capturada como dataset companheiro (ver abaixo). Detalhes em [`docs/internal/INCIDENT-2026-07-VENOMOUS-SOURCE-UNPUBLISHED.md`](docs/internal/INCIDENT-2026-07-VENOMOUS-SOURCE-UNPUBLISHED.md).
-
 Cada vertical é independente: tem seu próprio sync (em workflow e horário próprios, escalonados para não competir por rate-limit), parser, rotas namespaced (`/v1/{vertical}/hospitals`) e habilitações no banco. Todas compartilham infraestrutura (DB, geocoding, enriquecimento CNES, rate-limit). O hub em `/` oferece busca **cross-vertical**: uma cidade, todas as áreas de uma vez.
 
 **Dataset companheiro — CIATOX:** além das verticais de hospitais, a base guarda os **Centros de Informação e Assistência Toxicológica** (tabela própria `ciatox_centers`, sync diário às 06:30 UTC). São o telefone de emergência para quem sofre um acidente com animal peçonhento — a orientação oficial é _ligar antes de se deslocar_. Expostos em `GET /v1/ciatox[/:uf]` e destacados no site acima dos resultados de peçonhentos.
@@ -761,10 +759,8 @@ Documentar **por quê**, não **o quê**. Comentário só quando:
 
 ## Fonte dos dados e disclaimer legal
 
-Os dados pertencem ao **Ministério da Saúde do Brasil**. A vertical de animais peçonhentos era publicada em `gov.br/saude/.../animais-peconhentos/hospitais-de-referencia` (27 páginas estaduais); desde julho/2026 essas páginas foram despublicadas e a seção oficial passou a apontar para a página **CIATOX**:  
+Os dados pertencem ao **Ministério da Saúde do Brasil**. A vertical de animais peçonhentos vem das 27 páginas estaduais em `gov.br/saude/.../animais-peconhentos/hospitais-de-referencia`, e os centros CIATOX da página oficial:  
 <https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/a/animais-peconhentos/ciatox>
-
-Enquanto a fonte de hospitais está em reestruturação, a API mantém o último snapshot oficial sincronizado (ver o aviso na seção _Verticais ativas_).
 
 Este projeto apenas redistribui em formato estruturado e de fácil acesso. Nenhum dado é inventado ou modificado — apenas normalizado (maiúsculas, acentos, tipagem de array, tradução de valores canônicos para inglês para padronização internacional da API).
 
